@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dayDusk for Mac: see how much of your workday is left</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free Mac app that counts down the work you have left today, breaks taken out, under a sky that moves from dawn to nightfall.">
+<link rel="canonical" href="https://weibinloo.github.io/daydusk/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://weibinloo.github.io/daydusk/">
+<meta property="og:title" content="dayDusk for Mac"><meta property="og:description" content="See how much of your workday is left."><meta property="og:image" content="https://weibinloo.github.io/daydusk/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.try { display: none }</style></noscript>
+</head>
+<body>
+<header class="hero" id="top">
+  <div id="sky" aria-hidden="true"></div>
+  <svg class="hill" viewBox="0 0 1440 116" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C190 20 420 8 690 38s520 58 750 14V116H0Z"/></svg>
+  <div class="in">
+    <nav aria-label="Main"><a class="logo" href="#top"><img src="img/icon.png" width="36" height="36" alt="">dayDusk</a><a class="extra" href="#who">Who it’s for</a><a class="extra" href="#how">How it works</a><a class="extra" href="#questions">Questions</a><a class="small" href="#get">Get it free</a></nav>
+    <div class="stage">
+      <div class="words">
+        <h1>See the end of your workday coming</h1>
+        <p>dayDusk is a small Mac app that counts down the work you have left today. Your breaks are already taken out, and a sky moves from dawn to nightfall as you go.</p>
+        <div class="acts"><a class="go lit" href="#get">Get dayDusk free</a><a href="#how">See how it works</a></div>
+        <p class="needs">For macOS 26 or later on Apple silicon. No account, no tracking.</p>
+      </div>
+      <div class="demo" role="group" aria-label="Try dayDusk">
+        <div class="menubar" aria-hidden="true"><span class="item on" id="item">2h 42m</span><span>Thu 7 Jan</span><span id="bartime">15:18</span></div>
+        <div class="hold"><div class="panel" id="panel"><img class="js-off" src="img/panel.webp" width="340" height="459" alt="The panel: 2 hours 42 minutes of work left, with buttons to move the finish and take a break"></div></div>
+        <div class="try"><div><label for="clock">Drag through a workday</label><b id="time" aria-hidden="true">15:18</b></div><input id="clock" type="range" min="500" max="1110" value="918" step="1"></div>
+        <p class="unseen" role="status" id="said"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="who"><div class="in">
+  <h2>For workdays that don’t end by themselves</h2>
+  <div class="people">
+    <div>
+      <h3>You work from home</h3>
+      <p class="soft">Nobody around you is packing up. You look up and it’s half past seven. dayDusk turns the sky to dusk before you get there, so the end of the day is something you see coming.</p>
+      <div class="viz over" role="img" aria-label="A day planned from 9:00 to 18:00 that ran on until 19:30">
+        <div><span class="off" style="left:100%">Still going at 19:30</span></div>
+        <div class="bar"><i style="left:0;width:85.7%;--full:100%;--pos:0"></i><span class="late" style="left:86.9%;width:13.1%"></span></div>
+        <div><span style="left:0">9:00</span><span style="left:85.7%">18:00</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Your hours keep changing</h3>
+      <p class="soft">An early Tuesday, a late Thursday, a short Friday, a shift past midnight. Every weekday has its own hours and breaks, so the number is right without you working it out.</p>
+      <div class="viz week" id="week" role="img" aria-label="A week with different hours each day and three days off"></div>
+    </div>
+    <div>
+      <h3>Time slips past you</h3>
+      <p class="soft">A clock leaves you to do the sums. A low sun doesn’t. One glance at the menu bar tells you whether to start something new or start wrapping up.</p>
+      <div class="viz sky" data-at="985" data-bare role="img" aria-label="A golden sky with the sun low on its arc"></div>
+    </div>
+  </div>
+  <p class="isnt">It isn’t a time tracker. <span>dayDusk doesn’t record what you do, score you or tell you off. It only shows what’s left.</span></p>
+</div></section>
+
+<section id="how"><div class="in">
+  <h2>Set it once. Then just look up.</h2>
+  <ol class="steps">
+    <li>
+      <div class="frame first"><picture><source srcset="img/setup-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/setup.webp" width="440" height="520" loading="lazy" alt="The first setup screen, asking which days you work and when you start and finish"></picture></div>
+      <h3><span class="no">1</span>Tell it your hours</h3>
+      <p class="soft">Three short screens when you first open it: your working days, your break, and where the time should show.</p>
+    </li>
+    <li>
+      <div class="frame mid bars" aria-hidden="true"><div class="menubar"><span class="item" data-bar="600"></span><small>10:00</small></div><div class="menubar"><span class="item" data-bar="918"></span><small>15:18</small></div><div class="menubar"><span class="item" data-bar="1040"></span><small>17:20</small></div></div>
+      <h3><span class="no">2</span>Glance at your menu bar</h3>
+      <p class="soft">A tiny sun crosses its arc beside the time you have left. Click it whenever you want the full sky.</p>
+    </li>
+    <li>
+      <div class="frame eve" aria-hidden="true"><div class="panel" id="change"></div></div>
+      <h3><span class="no">3</span>Change today when today changes</h3>
+      <p class="soft">Finish earlier or later, or take a break now. It counts for today only, and tomorrow is back to normal.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section id="number"><div class="in">
+  <div class="pair">
+    <div>
+      <h2>Lunch isn’t work, so it isn’t in the number</h2>
+      <p class="lead">Count the hours to 18:00 and you count your lunch too. dayDusk takes breaks out first. While you’re on one, the number holds still until you’re back.</p>
+    </div>
+    <div class="sum" role="img" aria-label="At 10:30, a clock shows 7 hours 30 minutes until 18:00. dayDusk shows 6 hours 30 minutes of work left, because lunch from 12:00 to 13:00 is taken out.">
+      <div class="rows">
+        <b>At 10:30 in the morning</b>
+        <div><div class="says old"><span>By the clock</span><span class="num">7<i>h</i>30<i>m</i></span></div><div class="bar plain"><i style="left:16.667%;width:83.333%"></i><em style="left:16.667%"></em></div></div>
+        <div><div class="says"><span>dayDusk</span><span class="num">6<i>h</i>30<i>m</i></span></div><div class="bar"><i class="gone" style="left:0;width:16.667%;--full:600%;--pos:0%"></i><i style="left:16.667%;width:16.667%;--full:600%;--pos:20%"></i><u style="left:calc(33.333% + 5px);width:calc(11.111% - 10px)"></u><i style="left:44.444%;width:55.556%;--full:180%;--pos:100%"></i><em style="left:16.667%"></em></div>
+        <div class="hours"><span style="left:0">9:00</span><span style="left:38.9%">Lunch 12–13</span><span style="left:100%">18:00</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pair">
+    <picture><source srcset="img/schedule-dark.webp" media="(prefers-color-scheme: dark)"><img class="shot" src="img/schedule.webp" width="840" height="388" loading="lazy" alt="Schedule settings, with different hours and breaks for each day of the week"></picture>
+    <div>
+      <h2>Every day has its own hours</h2>
+      <p class="lead">Give each weekday a start, a finish and as many breaks as you take, then copy it to the days that match. Shifts can run past midnight.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="light"><div class="in">
+  <h2>Tell the time by the light</h2>
+  <p class="lead">The sky follows your working day, not the weather or the sunset outside.</p>
+  <div class="strip">
+    <figure><div class="sky" data-at="510" aria-hidden="true"></div><figcaption><b>Before work</b>Not dawn yet. A light is on at home.</figcaption></figure>
+    <figure><div class="sky" data-at="600" aria-hidden="true"></div><figcaption><b>Morning</b>Cool and clear, with the day ahead of you.</figcaption></figure>
+    <figure><div class="sky" data-at="750" aria-hidden="true"></div><figcaption><b>On a break</b>The sun waits, and so does the number.</figcaption></figure>
+    <figure><div class="sky" data-at="1040" aria-hidden="true"></div><figcaption><b>Last hour</b>Dusk falls, and the window lights up again.</figcaption></figure>
+    <figure><div class="sky" data-at="1080" aria-hidden="true"></div><figcaption><b>Finished</b>Night. That’s the day.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="dusk" id="places"><div class="in">
+  <h2>On your Mac, wherever you look</h2>
+  <p class="lead">Use one of these or all three. They always show the same time.</p>
+  <div class="mac"><div class="screen">
+    <div class="menubar" aria-hidden="true"><b>Finder</b><span class="extra">File</span><span class="extra">Edit</span><span class="extra">View</span><span class="live" data-bar="1040"></span><span class="item only" data-bar="1040"></span><span>17:20</span></div>
+    <div class="desk">
+      <img class="card" src="img/card.webp" width="344" height="158" loading="lazy" alt="Live Activity: 40 minutes of work left, with the buttons Stay 30m longer and Finish now">
+      <img src="img/large.webp" width="358" height="358" loading="lazy" alt="Large widget: 40 minutes left today, and the hours of the whole week">
+      <div class="mixed"><img src="img/medium-dusk.webp" width="358" height="170" loading="lazy" alt="Medium widget: 40 minutes left, 92% done, ends 18:00"><img src="img/small.webp" width="170" height="170" loading="lazy" alt="Small widget: 40 minutes left"><img src="img/percent.webp" width="170" height="170" loading="lazy" alt="Small widget: 92% done"></div>
+    </div>
+  </div></div>
+  <div class="places">
+    <div><h3>Menu bar</h3><p>Always there. Show the sun, the time, or both.</p></div>
+    <div><h3>Desktop widgets</h3><p>Time left or percent done, in three sizes. The large one adds your week.</p></div>
+    <div><h3>Live Activity</h3><p>Turn it on for a larger countdown in your last hour. Stay 30 minutes longer or finish right from it. Needs macOS 27.3.</p></div>
+  </div>
+</div>
+<svg class="hill" viewBox="0 0 1440 116" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C260 66 520 74 800 46s430-44 640-6V116H0Z"/></svg>
+</section>
+
+<section id="trust"><div class="in cols">
+  <h2>It knows your hours, and nothing else</h2>
+  <dl class="facts">
+    <div><dt>Free</dt><dd>There’s nothing to buy and there are no ads.</dd></div>
+    <div><dt>No account, no tracking</dt><dd>You don’t sign up, and nobody sees when you work.</dd></div>
+    <div><dt>Stays on your Mac</dt><dd>Your hours sit in one file. dayDusk goes online once a day to look for a new version, and you can switch that off.</dd></div>
+  </dl>
+</div></section>
+
+<section id="get"><div class="in">
+  <div class="cols">
+    <div>
+      <h2>Get dayDusk on your Mac</h2>
+      <p class="lead">The first time, your Mac will stop it and ask if you’re sure. That’s expected. These steps get you past it, and updates open normally after that.</p>
+      <div class="box">
+        <div class="app"><img src="img/icon.png" width="68" height="68" alt=""><div><b>dayDusk</b><span class="soft">Version 0.7 beta, 3 MB</span></div></div>
+        <div class="away" id="away" hidden><span>dayDusk runs on a Mac, so open this page there to install it.</span><button type="button" id="send">Copy the link</button></div>
+        <a class="go" href="https://github.com/weibinloo/daydusk/releases/latest/download/dayDusk.zip">Download for Mac</a>
+        <ul><li>macOS 26 or later</li><li>Apple silicon (M1 or later)</li><li>Free, with nothing to buy</li></ul>
+        <details><summary>Check the download first</summary><p>Run <code>shasum -a 256 ~/Downloads/dayDusk.zip</code> in Terminal. It must show this SHA-256:</p><p><code>2949fd0d100c07b897fa61ad5fa89bd827fabda731ab0c2f730d492db6d71bcf</code></p></details>
+      </div>
+    </div>
+    <ol class="walk">
+      <li><div><h3><span class="no">1</span>Open dayDusk</h3><p>Download it, then double-click it in your Downloads folder. If you see dayDusk.zip, double-click that first.</p></div>
+        <div class="win" aria-hidden="true"><b>Downloads</b><div class="row file"><img src="img/icon.png" width="40" height="40" alt=""><span>dayDusk</span></div></div></li>
+      <li><div><h3><span class="no">2</span>Press Done</h3><p>Your Mac says it couldn’t check dayDusk. Press <strong>Done</strong>, not Move to Trash.</p></div>
+        <div class="win ask" aria-hidden="true"><img src="img/icon.png" width="48" height="48" alt=""><b>“dayDusk” Not Opened</b><span>Apple could not verify “dayDusk” is free of malware.</span><span class="btn press">Done</span><span class="btn">Move to Trash</span></div></li>
+      <li><div><h3><span class="no">3</span>Press Open Anyway</h3><p>Open System Settings, choose <strong>Privacy &amp; Security</strong> and scroll to the bottom. Press <strong>Open Anyway</strong>, then confirm with your password or Touch ID. The button goes away after about an hour.</p></div>
+        <div class="win" aria-hidden="true"><b>Privacy &amp; Security</b><div class="row"><span>“dayDusk” was blocked to protect your Mac.</span><span class="btn press">Open Anyway</span></div></div></li>
+      <li><div><h3><span class="no">4</span>Let it move to Applications</h3><p>dayDusk moves itself there, then asks for your hours. That’s it: look for the sun in your menu bar.</p></div>
+        <div class="win ask" aria-hidden="true"><img src="img/icon.png" width="48" height="48" alt=""><b>Move dayDusk to your Applications folder?</b><span class="btn press">Move to Applications</span><span class="btn">Not Now</span></div></li>
+    </ol>
+  </div>
+  <div class="why cols">
+    <h3>Why does my Mac stop it?</h3>
+    <div class="soft"><p>Apple only checks apps from developers who pay $99 a year. dayDusk is free, so Apple hasn’t checked it. If that’s a reason not to install it, that’s fair.</p></div>
+  </div>
+</div></section>
+
+<section id="questions"><div class="in cols">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details open><summary>How is this different from looking at the clock?</summary><p>A clock tells you when it is. dayDusk tells you how much work is left: it knows when you finish today and takes out the breaks still to come.</p></details>
+    <details><summary>What if I take a break I didn’t plan?</summary><p>Click the time in your menu bar and choose 15 minutes, 30 minutes or an hour. That comes off your work time and the number holds still. Go back early and you get the unused minutes back.</p></details>
+    <details><summary>Does it work for night shifts?</summary><p>Yes. Set a finish that’s earlier than the start, and dayDusk counts on past midnight into the next day.</p></details>
+    <details><summary>Can it remind me to stop?</summary><p>If you want it to. Reminders can come with one hour left, with 15 minutes left and when you finish. They’re off until you switch them on in Settings.</p></details>
+    <details><summary>I can’t see the sun in my menu bar</summary><p>When the menu bar is full, macOS hides some icons behind «. Click that to find it, or open dayDusk again from Applications and its panel appears.</p></details>
+    <details><summary>How do I add a widget?</summary><p>Right-click your desktop, choose Edit Widgets, then find dayDusk in the list. Drag Time Left or Percent Done to where you want it.</p></details>
+    <details><summary>How do I remove it?</summary><p>Quit dayDusk, then move it from Applications to the Trash. To remove your hours too, delete the folder called dayFall (its first name) in Library, Application Support, inside your home folder.</p></details>
+    <details><summary>Something is wrong, or I have an idea</summary><p><a href="https://github.com/weibinloo/daydusk/issues">Tell me on GitHub</a>. Say which macOS you have and what you saw.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="end">
+  <div class="sky" data-at="1080" data-bare aria-hidden="true"></div>
+  <div class="in">
+    <div><h2>That’s the day.</h2><p>Know when yours is done.</p><a class="go lit" href="#get">Get dayDusk free</a></div>
+    <small><span>dayDusk 0.7</span><a href="https://github.com/weibinloo/daydusk/releases">All versions</a><a href="https://github.com/weibinloo/daydusk/issues">Report a problem</a></small>
+  </div>
+</footer>
+
+<script src="sky.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

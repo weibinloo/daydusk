@@ -1,5 +1,9 @@
 # What's new
 
+## 0.8
+- If dayDusk helps you, you can now leave a tip: open Settings, then General. It's optional, and the app works the same either way.
+- dayDusk has a new licence. It's still free to use, at home and at work.
+
 ## 0.7
 - dayFall is now called dayDusk. Your hours, widgets and settings stay as they are.
 - Setup comes back if you quit before finishing it.
